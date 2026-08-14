@@ -452,7 +452,7 @@ void PageManager::drawLoadsFooter() {
   char footer[56];
   if (pageCount > 1) snprintf(footer, sizeof(footer), "%.1fA  %.0fW   PAGE %u/%u - TAP TO ADVANCE",
     CampData::current.estimatedLoadCurrent, CampData::current.estimatedLoadPower, _loadPage + 1, pageCount);
-  else snprintf(footer, sizeof(footer), "TOTAL CONSUMPTION %.1fA  %.0fW", CampData::current.estimatedLoadCurrent,
+  else snprintf(footer, sizeof(footer), "CONSUMPTION %.1fA  %.0fW", CampData::current.estimatedLoadCurrent,
     CampData::current.estimatedLoadPower);
   tft.setTextDatum(MC_DATUM);
   tft.setTextPadding(tft.width() - 16);
@@ -691,7 +691,7 @@ void PageManager::drawEnergy() {
   snprintf(value, sizeof(value), "%.2fAh", e.solarGeneratedAh);
   Widgets::drawValueCard(tft, 8, 44, halfW, 70, "SOLAR GENERATED", value, Theme::solar);
   snprintf(value, sizeof(value), "%.2fAh", e.batteryUsedAh);
-  Widgets::drawValueCard(tft, 16 + halfW, 44, halfW, 70, "BATTERY USED", value, Theme::load);
+  Widgets::drawValueCard(tft, 16 + halfW, 44, halfW, 70, "BATTERY USED TODAY", value, Theme::load);
 
   snprintf(value, sizeof(value), "%.2fAh", e.batteryChargedAh);
   Widgets::drawValueCard(tft, 8, 120, halfW, 70, "BATTERY CHARGED", value, Theme::charging);

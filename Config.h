@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 #define APP_NAME        "CAMP MONITOR"
-#define APP_VERSION     "1.5.1"
+#define APP_VERSION     "1.5.2"
 
 #define DISPLAY_ROTATION 3
 
