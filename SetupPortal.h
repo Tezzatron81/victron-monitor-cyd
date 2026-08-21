@@ -41,6 +41,7 @@ public:
   bool active() const { return _active; }
   String keyForAddress(const char *address);
   const char *ssid() const { return _ssid.c_str(); }
+  const char *displayName() const { return _displayName.c_str(); }
   String statusText();
   bool otaInProgress() const { return _otaInProgress; }
   uint8_t otaProgress() const { return _otaProgress; }
@@ -53,8 +54,12 @@ private:
   bool _active = false;
   bool _routesReady = false;
   bool _autoStartedThisBoot = false;
+  bool _setupComplete = false;
+  bool _firstRunCheckPending = false;
+  uint32_t _firstRunCheckStartedMs = 0;
   uint32_t _startedMs = 0;
   String _ssid;
+  String _displayName;
   String _lastMessage;
   bool _otaInProgress = false;
   bool _restartPending = false;
@@ -69,7 +74,9 @@ private:
   void handleUpdateUpload();
   void handleUpdateFinished();
   void handleSave();
+  void handleSettingsSave();
   void handleRemove();
+  void handleFactoryReset();
   void handleNotFound();
   int findDevice(const char *address) const;
   int ensureDevice(const char *address);
