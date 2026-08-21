@@ -63,9 +63,12 @@ Tested hardware:
 
 ### 3D printed enclosure
 
-Printable enclosure files are kept in the `3d-print/` folder. The enclosure is intended for the supported Freenove 4-inch display and uses separate front and rear pieces so the monitor can be opened again for servicing or replacement of components.
+Printable enclosure files are in [`3d-print/`](3d-print/):
 
-STL files can be downloaded directly and sliced with your preferred slicer. Print orientation, material and printer settings may need adjustment for your printer. Check fit before permanently mounting the monitor.
+- [`case-bottom-plainv15.stl`](3d-print/case-bottom-plainv15.stl)
+- [`freenove back case (1).stl`](3d-print/freenove%20back%20case%20(1).stl)
+
+They are intended for the supported Freenove 4-inch display and form a serviceable enclosure that can be opened again if a component needs replacement. See the README inside the `3d-print` folder for printing notes.
 
 ### RTC wiring
 
@@ -96,6 +99,8 @@ Tested display configuration:
 A reference setup is included at `extras/User_Setup_Freenove_4in.h`.
 
 ## Building from source
+
+For the exact source used for the current **v1.5.4** release, use the source ZIP attached to the **v1.5.4 GitHub Release**. This avoids accidentally compiling an older working-tree snapshot.
 
 External Arduino libraries:
 
