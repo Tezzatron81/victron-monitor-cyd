@@ -1,75 +1,52 @@
-# CampMonitor 1.2.0
+# Changelog
 
-- Added DS3231 support on GPIO32 SDA and GPIO25 SCL.
-- Added touchscreen Clock Settings page; no internet or stored Wi-Fi required.
-- Added configurable energy-day rollover, defaulting to 06:00.
-- Added Energy Today page with solar generated, battery charged, battery used,
-  battery net and starting SOC.
-- Added live-current integration and Preferences persistence.
-- Demo/search/lost readings are excluded from energy totals.
-- Expanded bottom navigation for Energy and Clock pages.
-# Version 1.1
+## v1.5.4
 
-- Restored animated demo fallback after five minutes without decoded live data.
-- Added SEARCHING, LIVE, LOST, and DEMO status indications.
-- Reduced display sleep timeout to five minutes.
-- Enlarged SOC using the same TFT font at 2x scale.
-- Corrected Total Consumption to use SmartShunt discharge only, avoiding
-  double-counting SmartSolar load output.
+- Added a custom Home-screen heading configurable from the maintenance webpage.
+- Added first-run detection so a fresh installation automatically starts the CampMonitor setup Wi-Fi after a short startup check.
+- Existing configured installations are migrated without unnecessarily opening the setup AP when a saved Victron key is detected.
+- Added a Factory Reset Setup action that clears the display heading and Victron provisioning while leaving RTC/history/theme data intact.
+- Added the public GitHub Pages Web Flasher for USB installation without Arduino IDE.
+- Web Flasher uses the merged firmware binary; normal CampMonitor OTA updates continue to use the application `.ino.bin`.
 
-# Alpha 10
+## v1.5.3
 
-- Added five-band battery SOC colours.
-- Added charging bolt and low-SOC flash.
-- Restyled SOC number and percent sign.
-- Changed Used Ah and Time Left to two decimal places.
-- Updated splash/version branding for the Alpha 10 field trial.
+- Added charging/discharging time information to the Chargers page.
+- Charging estimate uses SmartShunt net battery current so charging sources outside the Victron charger network are still reflected.
+- Corrected the Chargers-page card border theme reference.
 
-# CampMonitor Freenove 4-inch Alpha 8
+## v1.5.2
 
-- Integrated proven GPIO27 backlight PWM control.
-- Attach LEDC only after TFT_eSPI display initialization.
-- Added true backlight-off sleep and PWM brightness levels.
-- Suspended page redraws while the screen is asleep.
-- Added reliable two-second long-press detection with release grace period.
-- Added fresh-touch wake gating and full page redraw after wake.
-- Retained rotation 3 and mirrored X touch correction.
-- Victron BLE and setup/key logic remain unchanged.
+- Renamed the Loads-page total label to **Consumption**.
+- Renamed the Energy-page battery-use label to **Battery Used Today**.
 
-## 0.9.0 Alpha 9
-- Added multi-device Victron discovery and MAC-specific key provisioning.
-- Added friendly BLE names, RSSI, per-device state, key replacement and removal.
-- Enabled active BLE scans for scan-response names.
-- Added migration for Alpha 8 shortened-MAC preference keys.
-- Disabled demo data during normal operation and added a waiting-for-live-data dashboard.
-- Expanded on-device BLE diagnostics.
+## v1.5.1
 
-## Alpha 9.1
-- Fixed Victron record type extraction: the type is manufacturer-data byte 6, not byte 3.
-- Added record type, packet length, and key-identifier diagnostics to the setup portal.
-- Reduced BLE inter-scan pause to improve display freshness.
+- Changed the screen-saver timeout to 2 minutes.
+- Theme selection now returns directly to the Home page.
+- Removed the extra Back to Status action from the theme selector.
 
-## Alpha 9.2
-- Redesigned Home power-flow labels to place solar W/A between sun and battery.
-- Displayed total inferred house W/A between battery and house.
-- Stopped using SmartSolar load-output data as the house total.
-- Added SmartSolar load-output amps to the Charge page.
-- Corrected Victron charger state mapping, including Bulk/Absorption/Float.
+## v1.5.0
 
-## Alpha 9.3
-- Corrected the home-page house-current estimate.
-- SmartShunt current remains the signed NET battery current on the battery card.
-- House watts are calculated from charger power minus net battery power.
-- House amps are now derived from house watts divided by SmartShunt voltage,
-  avoiding cross-device current rounding discrepancies.
+- Added persistent Light, Dark, Victron and Glass themes.
+- Added touchscreen theme selection.
+- Added browser-based maintenance and OTA workflow improvements.
 
+## v1.4.x
 
-## Alpha 9.4
-- Removed inferred house-load calculation.
-- Home red flow values now total SmartShunt discharge plus SmartSolar load outputs.
-- Added Camp Shunt as a source on Loads page.
-- Loads footer totals direct source readings.
-- Chargers footer now reports total input amps and watts.
+- Added larger clock/date presentation and RTC improvements.
+- Added browser OTA support without requiring permanent property/home Wi-Fi credentials.
+- Continued CYD test builds alongside the Freenove 4-inch target.
 
-## V1.5.0
-- Added persistent Light, Dark, Victron and Glass themes with a touchscreen selector on Status.
+## v1.3.x
+
+- Added DS3231 RTC support and touchscreen clock/date setting.
+- Added 30-day daily-energy history using the AT24C32 EEPROM commonly fitted to the RTC module.
+- Added 06:00 daily rollover so overnight loads remain with the previous energy day.
+
+## v1.2.x and earlier
+
+- Established Victron BLE discovery, Instant Readout decoding and runtime encryption-key provisioning.
+- Added SmartShunt battery monitoring, SmartSolar charger monitoring, Loads and Home power-flow pages.
+- Added touchscreen navigation, brightness control, sleep/wake behaviour and demo/search/lost states.
+- Added battery SOC colours, charging indication and other field-display refinements.
