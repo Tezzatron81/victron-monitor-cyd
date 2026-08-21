@@ -1,39 +1,63 @@
 # CampMonitor
 
-CampMonitor is a standalone ESP32 touchscreen monitor for a small off-grid or camping power system using Victron Smart devices. It listens for Victron Bluetooth Low Energy advertisements, decodes configured devices locally, and presents battery, charging, load, clock and daily-energy information on a 4-inch touchscreen.
+CampMonitor is a standalone ESP32 touchscreen monitor for small off-grid, camping, vehicle and caravan power systems using Victron Smart devices. It listens for Victron Bluetooth Low Energy advertisements, decodes configured devices locally, and displays battery, charging, load, clock and daily-energy information.
 
-The current tested release is **v1.5.1** on the Freenove/LCDWiki-style 4-inch ESP32 display using an ST7796 TFT controller.
+The current tested release is **v1.5.4** for the **Freenove 4-inch 480x320 ESP32 display**.
 
 > CampMonitor is an independent community project and is not affiliated with or endorsed by Victron Energy.
+
+## Easy installation
+
+For a new monitor, use the **CampMonitor Web Flasher**:
+
+https://tezzatron81.github.io/victron-monitor-cyd/
+
+Connect the compatible Freenove 4-inch ESP32 display by USB and follow the browser installer. No Arduino IDE or compiling is required.
+
+For an existing CampMonitor, download the normal application `.ino.bin` from the latest GitHub Release and upload it through CampMonitor's maintenance/OTA webpage. **Do not use the merged binary for OTA updates.**
 
 ## Features
 
 - Victron BLE discovery with friendly device names and MAC addresses
-- Browser-based entry, replacement and removal of Victron Instant Readout encryption keys
+- Browser-based Victron Instant Readout encryption-key setup
 - SmartShunt battery data and SmartSolar charger data
-- Home power-flow display, charge page and loads page
-- DS3231 real-time clock with touchscreen date/time setting
-- Daily energy accounting with a configurable day boundary, defaulting to **06:00**
-- Rolling **30-day history** stored in the AT24C32 EEPROM commonly fitted to the RTC module
-- Light, Dark, Victron and Glass display themes
-- Two-minute screen-saver timeout and touch wake
+- Home power-flow, Chargers, Loads and Energy pages
+- DS3231 real-time clock with date/time setting
+- Daily energy accounting with a 06:00 day boundary
+- Rolling 30-day history in the AT24C32 EEPROM on the RTC module
+- Light, Dark, Victron and Glass themes
+- Customisable Home-screen heading from the web setup page
+- Two-minute screen saver and touch wake
 - Touch brightness control
-- Demo fallback after extended loss of live decoded data
 - Temporary maintenance Wi-Fi access point
 - Browser OTA firmware updates without storing property/home Wi-Fi credentials
+- Automatic setup Wi-Fi on a fresh installation
+- Factory-reset option for provisioning/setup data
+
+## First-run setup
+
+After a fresh installation, CampMonitor automatically starts its setup Wi-Fi after boot. Connect a phone, tablet or computer to the network named similar to:
+
+`CampMonitor-XXXXXX`
+
+Then open:
+
+`http://192.168.4.1`
+
+Use the setup page to add Victron devices and their 32-character Instant Readout encryption keys and to customise the display heading. Once configured, later boots start normally. The maintenance Wi-Fi can still be started manually when configuration or OTA updates are needed.
+
+Encryption keys are stored locally in ESP32 Preferences. **Do not put personal Victron keys or device secrets into source files before publishing or sharing a fork.**
 
 ## Hardware
 
-The tested setup uses:
+Tested hardware:
 
-- 4-inch ESP32 display board with ST7796 TFT and resistive touch
+- Freenove/LCDWiki-style 4-inch 480x320 ESP32 display with ST7796 TFT and resistive touch
 - ESP32-WROOM/ESP32-32E class module
-- DS3231 RTC module (HW-084 / similar module with AT24C32 EEPROM)
+- DS3231 RTC module (HW-084 or similar) with AT24C32 EEPROM
 - Victron SmartShunt and/or compatible Victron SmartSolar devices broadcasting Instant Readout data
 
 ### RTC wiring
-
-CampMonitor uses the board's external I2C connection:
 
 | RTC | Display board |
 | --- | --- |
@@ -44,11 +68,11 @@ CampMonitor uses the board's external I2C connection:
 | 32K | Not connected |
 | SQW | Not connected |
 
-The DS3231 normally appears at I2C address `0x68`; the module EEPROM normally appears at `0x57`.
+The DS3231 normally appears at I2C address `0x68`; the EEPROM normally appears at `0x57`.
 
 ### TFT_eSPI configuration
 
-The tested display reports:
+Tested display configuration:
 
 - ST7796 driver
 - MOSI GPIO 13
@@ -59,80 +83,44 @@ The tested display reports:
 - Touch CS GPIO 33
 - Backlight GPIO 27, active HIGH
 
-A reference setup is included at [`extras/User_Setup_Freenove_4in.h`](extras/User_Setup_Freenove_4in.h). TFT_eSPI must be configured for the board before compiling.
+A reference setup is included at `extras/User_Setup_Freenove_4in.h`.
 
-## Arduino requirements
+## Building from source
 
-The project was developed with the Arduino ESP32 core and uses these external libraries:
+External Arduino libraries:
 
 - **TFT_eSPI** (tested with 2.5.43)
 - **RTClib** by Adafruit
 
-The ESP32 core supplies the BLE, Wi-Fi, WebServer, Preferences, Update, Wire and mbedTLS components used by the project.
+The ESP32 Arduino core supplies BLE, Wi-Fi, WebServer, Preferences, Update, Wire and mbedTLS support.
 
-Select an ESP32 board target appropriate for the module. CampMonitor includes `partitions.csv` with two OTA application slots; keep this file beside `CampMonitor.ino` when compiling so browser OTA remains available.
-
-## First upload
-
-1. Configure TFT_eSPI for the 4-inch display.
-2. Install `RTClib` and `TFT_eSPI` in Arduino IDE.
-3. Open `CampMonitor.ino`.
-4. Compile and upload over USB.
-5. Set the RTC from the Clock page if required.
-6. Open the maintenance/setup portal and enter each Victron device's 32-character Instant Readout encryption key.
-
-Encryption keys are entered at runtime and stored in ESP32 Preferences. **Do not put personal Victron keys or device secrets into source files before publishing or sharing a fork.**
-
-## Device setup / maintenance portal
-
-CampMonitor can create its own temporary Wi-Fi network named similar to:
-
-`CampMonitor-XXXXXX`
-
-Connect a phone or laptop to that network and browse to:
-
-`http://192.168.4.1`
-
-The maintenance page can be used to manage discovered Victron devices and their encryption keys, and to install OTA firmware.
-
-The portal does not require CampMonitor to store the Wi-Fi credentials for your home or property network.
+The tested build uses a 4 MB ESP32 with the Huge APP partition selection. Keep `partitions.csv` with the sketch when compiling so browser OTA support remains available.
 
 ## OTA updates
 
-In Arduino IDE use **Sketch -> Export Compiled Binary**. Upload the main application file through CampMonitor's maintenance page. It will normally be named similar to:
+In Arduino IDE choose **Sketch -> Export Compiled Binary**.
 
-`CampMonitor.ino.bin`
+For CampMonitor's own OTA webpage, use the normal application file:
 
-Do **not** use the bootloader, partitions or merged binary for a normal browser OTA update.
+`CampMonitor....ino.bin`
 
-After a successful update the ESP32 restarts into the new firmware.
+Do not upload `.merged.bin`, `.bootloader.bin` or `.partitions.bin` through the OTA page.
+
+The **merged binary** is used by the public USB Web Flasher for fresh installations.
 
 ## Daily energy history
 
-CampMonitor's logical energy day rolls over at **06:00** by default so overnight loads remain part of the preceding camping/off-grid day rather than being split at midnight.
+The CampMonitor energy day rolls over at **06:00**, keeping overnight loads with the preceding camping/off-grid day instead of splitting them at midnight. Completed days are stored in a 30-record circular history in the RTC module EEPROM; after 30 records, the oldest is overwritten.
 
-At rollover, the completed day's values are written into a 30-record circular history in the RTC module's EEPROM. Once 30 records exist, the oldest record is overwritten.
+## Themes and display
 
-Daily information includes solar generation, battery charge/discharge totals and SOC information where available from the live data model.
+CampMonitor includes Light, Dark, Victron and Glass themes. Theme selection is saved in ESP32 Preferences and returns directly to the Home page. The Home heading can be renamed from the setup webpage for installations in a car, van, caravan, shed or other system.
 
-## Themes
+The screen saver starts after **2 minutes** without touch. BLE processing and energy monitoring continue while the display is asleep.
 
-The Status/System interface provides four display themes:
+## Supported display
 
-- **Light** — light background and cards
-- **Dark** — black/charcoal presentation
-- **Victron** — dark blue/navy presentation
-- **Glass** — dark minimal presentation with lighter outlines
-
-The selected theme is saved in ESP32 Preferences and survives a power cycle. After selecting a theme, CampMonitor returns directly to the Home page.
-
-## Screen behaviour
-
-- Screen saver: **2 minutes** without touch
-- Touch wakes the display
-- Long-touch brightness control remains available
-- Live BLE processing continues while the display is asleep
-- Demo mode can appear after extended loss of decoded live data
+The currently tested and supported target is the **Freenove 4-inch 480x320 display**. The UI is not currently claimed to scale automatically to arbitrary screen sizes.
 
 ## Repository layout
 
@@ -142,7 +130,7 @@ Config.h                 Build-time configuration and timeouts
 DataModel.*              Shared live-data model
 VictronBleScanner.*      BLE discovery and packet handling
 VictronDecoder.*         Victron Instant Readout decoding
-SetupPortal.*            Device provisioning and browser OTA
+SetupPortal.*            Device provisioning, setup and browser OTA
 RtcManager.*             DS3231 clock support
 EnergyManager.*          Current-day energy accounting
 HistoryManager.*         30-day AT24C32 history
@@ -150,20 +138,15 @@ DisplayManager.*         TFT initialization/display control
 TouchManager.*           Touch, wake and brightness handling
 PageManager.*            Page navigation and UI rendering
 Widgets.*                Reusable display widgets
-Theme.*                  Light/Dark/Victron/Glass palettes
+Theme.*                  Display palettes
 partitions.csv           OTA-capable partition layout
+docs/                    GitHub Pages Web Flasher
 extras/                   Board/library reference configuration
 ```
 
-## Privacy and security notes
-
-Victron encryption keys stored through the portal remain in the ESP32's local NVS/Preferences storage. They are not required in this repository. The temporary maintenance access point should only be enabled when needed, particularly if the monitor is installed where other people are nearby.
-
 ## Contributing
 
-Issues, testing reports and pull requests are welcome. When reporting a hardware problem, please include the display board model/revision, ESP32 Arduino core version, TFT_eSPI version and the complete compile error or serial output.
-
-If adding support for another display, keep board-specific pin mappings and display/touch behavior separate from the Victron/data logic where practical.
+Issues, testing reports and pull requests are welcome. For hardware problems, include the display board/revision, ESP32 Arduino core version, TFT_eSPI version and the complete compile error or serial output.
 
 ## License
 
