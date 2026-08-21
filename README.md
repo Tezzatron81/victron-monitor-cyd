@@ -14,6 +14,16 @@ https://tezzatron81.github.io/victron-monitor-cyd/
 
 Connect the compatible Freenove 4-inch ESP32 display by USB and follow the browser installer. No Arduino IDE or compiling is required.
 
+### Web Flasher quick guide
+
+1. Use a computer with a Web Serial-capable browser such as Chrome or Edge.
+2. Connect the Freenove display to the computer with a USB data cable.
+3. Open the CampMonitor Web Flasher above and click **Install CampMonitor**.
+4. Select the ESP32 serial port when prompted and complete the installation.
+5. Allow the display to restart after flashing.
+6. On a fresh installation, connect to the automatically created `CampMonitor-XXXXXX` Wi-Fi network.
+7. Open `http://192.168.4.1` and add your Victron devices/encryption keys and preferred display heading.
+
 For an existing CampMonitor, download the normal application `.ino.bin` from the latest GitHub Release and upload it through CampMonitor's maintenance/OTA webpage. **Do not use the merged binary for OTA updates.**
 
 ## Features
@@ -36,13 +46,7 @@ For an existing CampMonitor, download the normal application `.ino.bin` from the
 
 ## First-run setup
 
-After a fresh installation, CampMonitor automatically starts its setup Wi-Fi after boot. Connect a phone, tablet or computer to the network named similar to:
-
-`CampMonitor-XXXXXX`
-
-Then open:
-
-`http://192.168.4.1`
+After a fresh installation, CampMonitor automatically starts its setup Wi-Fi after boot. Connect a phone, tablet or computer to the network named similar to `CampMonitor-XXXXXX`, then open `http://192.168.4.1`.
 
 Use the setup page to add Victron devices and their 32-character Instant Readout encryption keys and to customise the display heading. Once configured, later boots start normally. The maintenance Wi-Fi can still be started manually when configuration or OTA updates are needed.
 
@@ -56,6 +60,12 @@ Tested hardware:
 - ESP32-WROOM/ESP32-32E class module
 - DS3231 RTC module (HW-084 or similar) with AT24C32 EEPROM
 - Victron SmartShunt and/or compatible Victron SmartSolar devices broadcasting Instant Readout data
+
+### 3D printed enclosure
+
+Printable enclosure files are kept in the `3d-print/` folder. The enclosure is intended for the supported Freenove 4-inch display and uses separate front and rear pieces so the monitor can be opened again for servicing or replacement of components.
+
+STL files can be downloaded directly and sliced with your preferred slicer. Print orientation, material and printer settings may need adjustment for your printer. Check fit before permanently mounting the monitor.
 
 ### RTC wiring
 
@@ -100,11 +110,7 @@ The tested build uses a 4 MB ESP32 with the Huge APP partition selection. Keep `
 
 In Arduino IDE choose **Sketch -> Export Compiled Binary**.
 
-For CampMonitor's own OTA webpage, use the normal application file:
-
-`CampMonitor....ino.bin`
-
-Do not upload `.merged.bin`, `.bootloader.bin` or `.partitions.bin` through the OTA page.
+For CampMonitor's own OTA webpage, use the normal application file `CampMonitor....ino.bin`. Do not upload `.merged.bin`, `.bootloader.bin` or `.partitions.bin` through the OTA page.
 
 The **merged binary** is used by the public USB Web Flasher for fresh installations.
 
@@ -141,6 +147,7 @@ Widgets.*                Reusable display widgets
 Theme.*                  Display palettes
 partitions.csv           OTA-capable partition layout
 docs/                    GitHub Pages Web Flasher
+3d-print/                Printable enclosure files
 extras/                   Board/library reference configuration
 ```
 
